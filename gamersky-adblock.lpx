@@ -1,0 +1,19 @@
+#!name=游民星空去广告
+#!desc=拦截游民星空 App 第一方广告接口：开屏广告、弹窗广告、文章页广告、临时广告配置、推送弹窗引导与广告统计上报。第三方广告 SDK（穿山甲/优量汇/TopOn 等）由广告平台拦截器处理，本插件只补第一方接口。
+#!author=Cameron
+#!tag=去广告,游民星空
+#!system=iOS,iPadOS
+#!date=2026-12-24
+
+[Rule]
+# 广告统计上报（item-statistics 含 /ad/statistics 接口）
+DOMAIN,item-statistics.gamersky.com,REJECT
+
+[Rewrite]
+# 第一方广告系统接口：开屏 getAdAtLaunchView、弹窗 getAppPopupAd、文章页 getAdInPostPage、临时广告配置 tempAdConfig
+^http://router\d*\.gamersky\.com/@/adSystem/ reject-dict
+# 推送权限弹窗引导配置
+^http://router\d*\.gamersky\.com/@/app/getPushPermissionPopupConfig/ reject-dict
+
+[Mitm]
+hostname = router*.gamersky.com

@@ -1,0 +1,15 @@
+#!name=多邻国去广告
+#!desc=拦截多邻国插屏推广视频与全部 Plus 推广接口（plus-promotions）。需开启 MITM 并信任证书。接口参考开源项目 Creolophus/toMeMyXMen 并经实机抓包补充。
+#!author=Cameron
+#!tag=去广告,多邻国
+#!system=iOS,iPadOS
+#!date=2026-12-24
+
+[Rewrite]
+# 插屏推广视频
+^https://simg-ssl\.duolingo\.com/videos/promo/DuolingoInterstitial_[^/?]+\.mp4 reject
+# 全部 Plus 推广接口：get-ad-urls、ml-predictions、decisions、compute-decision、recent-ad-show、get-fallback-ads 等
+^https://ios-api-2\.duolingo\.cn/(?:[\d-]+/)?plus-promotions/ reject-dict
+
+[Mitm]
+hostname = simg-ssl.duolingo.com, ios-api-2.duolingo.cn
