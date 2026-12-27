@@ -1,0 +1,23 @@
+#!name=懂车帝去广告
+#!desc=拦截懂车帝开屏广告与信息流推广卡。主接口走 QUIC(UDP 443) 会绕过 MitM，先阻断 dcarapi.com 的 QUIC 逼回 TCP，再用脚本清理信息流响应里的广告卡；同时拦截广告追踪域名 ctrmi.cn。需开启 MitM 并信任证书。
+#!author=Cameron
+#!tag=去广告,懂车帝
+#!system=iOS,iPadOS
+#!date=2026-12-27
+
+[Rule]
+# 阻断懂车帝主接口 QUIC，强制回落 TCP 使 MitM/脚本生效
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,dcarapi.com)),REJECT-NO-DROP
+# 广告追踪上报（抓包实测 /t/ad2）
+DOMAIN-SUFFIX,ctrmi.cn,REJECT
+
+[Rewrite]
+# 开屏/广告配置类接口（路径含 splash/advert/ad_config 时返回空对象）
+^https://[^/]*\.dcarapi\.com/[^?]*?(splash|advert|ad_config|adconfig) reject-dict
+
+[Script]
+# 信息流广告卡清理：移除响应中标记为广告的卡片，解析失败原样返回
+http-response ^https://[^/]*\.dcarapi\.com/ script-path=https://raw.githubusercontent.com/Gory403562/loon-plugins/main/dongchedi-adblock.js,requires-body=true,tag=懂车帝信息流去广告
+
+[Mitm]
+hostname = *.dcarapi.com
