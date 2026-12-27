@@ -1,5 +1,5 @@
 #!name=懂车帝去广告
-#!desc=拦截懂车帝开屏广告与信息流推广卡。主接口走 QUIC(UDP 443) 会绕过 MitM，先阻断 dcarapi/zijieapi 的 QUIC 逼回 TCP，再用脚本清理信息流响应里的广告卡；广告追踪 ctrmi.cn 用 Rewrite 拦截（避免被本地 cn 直连规则抢先）。需开启 MitM 并信任证书。装后请重启一次 Loon VPN 并杀掉懂车帝后台再冷启动，旧 QUIC 长连接才会断开。
+#!desc=拦截懂车帝开屏广告与信息流推广卡。主接口走 QUIC(UDP 443) 会绕过 MitM，先阻断 dcarapi/zijieapi 的 QUIC 逼回 TCP，再用脚本清理信息流响应里的广告卡；广告追踪 ctrmi.cn 用 Rewrite 拦截（避免被本地 cn 直连规则抢先）。需开启 MitM 并信任证书。v3: QUIC 阻断另加本地规则置顶（插件规则会被国内直连抢先）。装后请重启一次 Loon VPN 并杀掉懂车帝后台再冷启动，旧 QUIC 长连接才会断开。
 #!author=Cameron
 #!tag=去广告,懂车帝
 #!system=iOS,iPadOS
