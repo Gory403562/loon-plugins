@@ -1,5 +1,5 @@
 #!name=懂车帝去广告
-#!desc=拦截懂车帝开屏广告与信息流推广卡。主接口走 QUIC(UDP 443) 会绕过 MitM，先阻断 dcarapi/zijieapi 的 QUIC 逼回 TCP，再用脚本清理信息流响应里的广告卡；广告追踪 ctrmi.cn 用 Rewrite 拦截（避免被本地 cn 直连规则抢先）。需开启 MitM 并信任证书。v4: 收窄 QUIC 阻断只留 dcarapi（扩大范围伤封面图）；拦广告视频域名 *-dcar-ad.dcarvod.com 与途虎广告；脚本只认强标记。装后请重启一次 Loon VPN 并杀掉懂车帝后台再冷启动，旧 QUIC 长连接才会断开。
+#!desc=拦截懂车帝开屏广告与信息流推广卡。主接口走 QUIC(UDP 443) 会绕过 MitM，先阻断 dcarapi/zijieapi 的 QUIC 逼回 TCP，再用脚本清理信息流响应里的广告卡；广告追踪 ctrmi.cn 用 Rewrite 拦截（避免被本地 cn 直连规则抢先）。需开启 MitM 并信任证书。v5: 主接口 QUIC 被 Loon 分类为 PROTOCOL,QUIC 而非 UDP，旧阻断没匹配上（实测命中 GEOIP 直连），改加 QUIC 阻断逼回 TCP 使信息流脚本生效；脚本补 raw_ad_data 等强标记。装后请重启一次 Loon VPN 并杀掉懂车帝后台再冷启动，旧 QUIC 长连接才会断开。
 #!author=Cameron
 #!tag=去广告,懂车帝
 #!system=iOS,iPadOS
@@ -7,6 +7,7 @@
 
 [Rule]
 # 阻断懂车帝主接口及字节基础设施 QUIC，强制回落 TCP 使 MitM/脚本生效
+AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,dcarapi.com)),REJECT-NO-DROP
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,dcarapi.com)),REJECT-NO-DROP
 DOMAIN-KEYWORD,dcar-ad,REJECT
 DOMAIN,mkt-advertisement.tuhu.cn,REJECT

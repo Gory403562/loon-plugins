@@ -14,7 +14,8 @@
     if (typeof o.card_type === 'string' && /^(ad|advert|promotion|sponsored)/i.test(o.card_type)) return true;
     if (typeof o.cardType === 'string' && /^(ad|advert|promotion|sponsored)/i.test(o.cardType)) return true;
     if (typeof o.type === 'string' && /^(ad|advert|promotion|sponsored)$/i.test(o.type)) return true;
-    if (o.ad_info || o.adInfo || o.advert_info) return true;
+    if (o.ad_info || o.adInfo || o.advert_info || o.raw_ad_data || o.ad_data || o.advertisement_info) return true;
+    if (o.is_advertisement === true || o.isAdvertisement === true) return true;
     if (o.is_promotion === true || o.promotion_info || o.sponsored === true) return true;
     if (typeof o.cell_type === 'string' && /^(ad|advert|promotion|sponsored)/i.test(o.cell_type)) return true;
     return false;
