@@ -1,4 +1,13 @@
-# Mirrored from MagicRule (LanMR) via Loon export by Cameron sync
+# Mirrored from MagicRule (LanMR) by Cameron sync, 2026-12-27
+# NAME: Lan
+# AUTHOR: MagicRule
+# REPO: https://magicrule.pages.dev
+# UPDATED: 2026-11-28 18:24:34
+# DOMAIN: 17
+# DOMAIN-SUFFIX: 124
+# IP-CIDR: 18
+# IP-CIDR6: 14
+
 DOMAIN,asusrouter.com
 DOMAIN,aterm.me
 DOMAIN,console.gl-inet.com

@@ -1,4 +1,16 @@
-# Mirrored from MagicRule (NetflixMR) via Loon export by Cameron sync
+# Mirrored from MagicRule (NetflixMR) by Cameron sync, 2026-12-27
+# NAME: Netflix
+# AUTHOR: MagicRule
+# REPO: https://magicrule.pages.dev
+# UPDATED: 2026-11-28 18:24:47
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 28
+# DOMAIN-KEYWORD: 4
+# USER-AGENT: 1
+# IP-CIDR: 1386
+# IP-CIDR6: 199
+# PROCESS-NAME: 1
+
 DOMAIN,netflix.com.edgesuite.net
 DOMAIN-SUFFIX,fast.com
 DOMAIN-SUFFIX,flxvpn.net
@@ -1618,3 +1630,4 @@ IP-CIDR6,2a00:86c0:99::/48,no-resolve
 IP-CIDR6,2a00:86c0::/32,no-resolve
 IP-CIDR6,2a00:86c0:ff0a::/48,no-resolve
 IP-CIDR6,2a03:5640::/32,no-resolve
+PROCESS-NAME,com.netflix.mediaclient
