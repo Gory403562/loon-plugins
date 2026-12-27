@@ -1,23 +1,25 @@
 #!name=懂车帝去广告
-#!desc=拦截懂车帝开屏广告与信息流推广卡。主接口走 QUIC(UDP 443) 会绕过 MitM，先阻断 dcarapi.com 的 QUIC 逼回 TCP，再用脚本清理信息流响应里的广告卡；同时拦截广告追踪域名 ctrmi.cn。需开启 MitM 并信任证书。
+#!desc=拦截懂车帝开屏广告与信息流推广卡。主接口走 QUIC(UDP 443) 会绕过 MitM，先阻断 dcarapi/zijieapi 的 QUIC 逼回 TCP，再用脚本清理信息流响应里的广告卡；广告追踪 ctrmi.cn 用 Rewrite 拦截（避免被本地 cn 直连规则抢先）。需开启 MitM 并信任证书。装后请重启一次 Loon VPN 并杀掉懂车帝后台再冷启动，旧 QUIC 长连接才会断开。
 #!author=Cameron
 #!tag=去广告,懂车帝
 #!system=iOS,iPadOS
 #!date=2026-12-27
 
 [Rule]
-# 阻断懂车帝主接口 QUIC，强制回落 TCP 使 MitM/脚本生效
+# 阻断懂车帝主接口及字节基础设施 QUIC，强制回落 TCP 使 MitM/脚本生效
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,dcarapi.com)),REJECT-NO-DROP
-# 广告追踪上报（抓包实测 /t/ad2）
-DOMAIN-SUFFIX,ctrmi.cn,REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,zijieapi.com)),REJECT-NO-DROP
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,dcarvod.com)),REJECT-NO-DROP
 
 [Rewrite]
-# 开屏/广告配置类接口（路径含 splash/advert/ad_config 时返回空对象）
-^https://[^/]*\.dcarapi\.com/[^?]*?(splash|advert|ad_config|adconfig) reject-dict
+# 广告追踪上报（抓包实测 /t/ad2；Rewrite 不受本地 cn 直连规则影响）
+^https://[^/]*\.ctrmi\.cn/ reject
+# 开屏/广告配置类接口（路径含 splash/advert/ad_config/promotion 时返回空对象）
+^https://[^/]*\.dcarapi\.com/[^?]*?(splash|advert|ad_config|adconfig|promotion|open_ad|launch_ad) reject-dict
 
 [Script]
 # 信息流广告卡清理：移除响应中标记为广告的卡片，解析失败原样返回
 http-response ^https://[^/]*\.dcarapi\.com/ script-path=https://raw.githubusercontent.com/Gory403562/loon-plugins/main/dongchedi-adblock.js,requires-body=true,tag=懂车帝信息流去广告
 
 [Mitm]
-hostname = *.dcarapi.com
+hostname = *.dcarapi.com, *.ctrmi.cn
