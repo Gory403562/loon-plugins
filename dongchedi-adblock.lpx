@@ -1,5 +1,5 @@
 #!name=懂车帝去广告
-#!desc=只拦截懂车帝开屏广告：开屏/广告配置类接口返回空对象，广告追踪 ctrmi.cn 拦截。信息流广告不处理（Guo 2026-12-27 明确要求）。需开启 MitM 并信任证书。v6: 精简版，删除信息流清理脚本、QUIC 阻断与广告素材域名拦截，信息流恢复原样。
+#!desc=只拦截懂车帝开屏广告：开屏/广告配置类接口返回空对象，广告追踪 ctrmi.cn 拦截。信息流广告不处理（Guo 2026-12-27 明确要求）。需开启 MitM 并信任证书。v7: MitM 排除主接口 api*.dcarapi.com（证书固定 mitm_failed 伤视频/主接口），只保留非主接口 dcarapi 与 ctrmi.cn。
 #!author=Cameron
 #!tag=去广告,懂车帝
 #!system=iOS,iPadOS
@@ -12,4 +12,4 @@
 ^https://[^/]*\.dcarapi\.com/[^?]*?(splash|advert|ad_config|adconfig|promotion|open_ad|launch_ad) reject-dict
 
 [Mitm]
-hostname = *.dcarapi.com, *.ctrmi.cn
+hostname = *.dcarapi.com, -api*.dcarapi.com, *.ctrmi.cn
