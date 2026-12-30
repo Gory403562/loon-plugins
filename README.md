@@ -16,6 +16,14 @@
 
 版本号写在插件描述开头（Loon 插件头没有独立的版本字段），规则见 [VERSIONING.md](VERSIONING.md)。
 
+## Scripting 脚本
+
+| 脚本 | 版本 | 更新日期 | 状态 | 源码 | 更新日志 |
+| --- | --- | --- | --- | --- | --- |
+| 出口IP与连通性检测 | v1.1.0 | 2026-12-31 | 维护中 | [scripting/net-check](scripting/net-check/) | [日志](changelogs/net-check.md) |
+
+Scripting 脚本源码在 `scripting/` 下，版本号在各自 `script.json` 的 `version` 字段；导入方式见脚本目录内 README。
+
 ## 规则镜像
 
 `rules/` 下是 MagicRule 规则集的镜像（20 条），每日检查上游，有更新才同步，提交信息带日期与更新条数。根目录 `fallback*.list` 是镜像失效时的兜底规则，严格排在镜像订阅之后使用。

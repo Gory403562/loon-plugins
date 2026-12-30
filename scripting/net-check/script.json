@@ -1,0 +1,18 @@
+{
+  "author": {
+    "name": "Cameron"
+  },
+  "color": "#0A84FF",
+  "description": "Show exit IP and check connectivity/latency of common services.",
+  "entry": "index.tsx",
+  "icon": "network",
+  "localizedDescriptions": {
+    "zh-Hans": "显示出口 IP、地区与运营商，逐个检测 Telegram、X、Instagram、GitHub、Google、ChatGPT 等服务的连通性与延迟，含桌面小组件。AI 辅助生成。"
+  },
+  "localizedNames": {
+    "zh-Hans": "出口IP与连通性检测"
+  },
+  "name": "Net Check",
+  "runInApp": true,
+  "version": "1.1.0"
+}
