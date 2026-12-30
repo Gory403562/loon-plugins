@@ -1,9 +1,9 @@
 #!name=美团外卖去广告
-#!desc=只去除美团外卖开屏广告：开屏配置接口（loadInfo/openscreen/appstatus/startpicture）响应清空广告字段，开屏素材（bizad/brandcpt/linglong）拦截。信息流/首页内容不处理。需开启 MitM 并信任证书。抓包54实测：冷启动开屏素材为缓存、主接口未现身，规则按开屏接口与素材路径窄范围命中。
+#!desc=v1.0.0 只去除美团外卖开屏广告：开屏配置接口（loadInfo/openscreen/appstatus/startpicture）响应清空广告字段，开屏素材（bizad/brandcpt/linglong）拦截。信息流/首页内容不处理。需开启 MitM 并信任证书。抓包54实测：冷启动开屏素材为缓存、主接口未现身，规则按开屏接口与素材路径窄范围命中。
 #!author=Cameron
 #!tag=去广告,美团外卖
 #!system=iOS,iPadOS
-#!date=2026-12-28
+#!date=2026-12-31
 
 [Rewrite]
 # 开屏素材图片/视频（品牌开屏 brandcpt、bizad、linglong）

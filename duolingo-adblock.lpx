@@ -1,9 +1,9 @@
 #!name=多邻国去广告
-#!desc=拦截多邻国插屏推广视频与全部 Plus 推广接口（plus-promotions）。需开启 MITM 并信任证书。接口参考开源项目 Creolophus/toMeMyXMen 并经实机抓包补充。
+#!desc=v1.0.0 拦截多邻国插屏推广视频与全部 Plus 推广接口（plus-promotions）。需开启 MITM 并信任证书。接口参考开源项目 Creolophus/toMeMyXMen 并经实机抓包补充。
 #!author=Cameron
 #!tag=去广告,多邻国
 #!system=iOS,iPadOS
-#!date=2026-12-24
+#!date=2026-12-31
 
 [Rewrite]
 # 插屏推广视频
